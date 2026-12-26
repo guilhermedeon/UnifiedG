@@ -67,7 +67,7 @@ meta.platform: windows
 meta.tags.category: media
 ```
 
-> **Note:** In UnifiedG, all remotes specify `meta.author: g`. The four canonical remotes are `gMPV` (`media`), `gMPV v2` (`media`), `gSleepTimer` (`utility`), and `gSleepTimer v2` (`utility`). Legacy identifiers (`gbyn`, `SuperTimer`, `Pro`) are strictly prohibited across all remotes and documentation.
+> **Note:** In UnifiedG, all remotes specify `meta.author: g`. The five canonical remotes are `gAIO` (`media`), `gMPV` (`media`), `gMPV v2` (`media`), `gSleepTimer` (`utility`), and `gSleepTimer v2` (`utility`). Legacy identifiers (`gbyn`, `SuperTimer`, `Pro`) are strictly prohibited across all remotes and documentation.
 
 #### ⚠️ Critical Traps & Anti-Patterns:
 - ❌ **NEVER use `meta.version` or `meta.id`:** The underlying .NET server parses `meta.version` strictly as an integer (`int.Parse`), causing fatal exceptions on floats. Upstream official remotes and UnifiedG remotes omit `meta.version` entirely. `meta.id` does not exist in the schema; the directory name is the remote identifier. Both properties must be omitted entirely.
@@ -220,7 +220,7 @@ Run these PowerShell one-liners to validate all remotes without tests or externa
 
 ```powershell
 # 1. Validate all XML layouts for well-formedness
-Get-ChildItem -Path "gMPV*", "gSleepTimer*" -Recurse -Filter "layout.xml" | ForEach-Object {
+Get-ChildItem -Path "gAIO*", "gMPV*", "gSleepTimer*" -Recurse -Filter "layout.xml" | ForEach-Object {
     try {
         $xml = [xml](Get-Content -Raw $_.FullName)
         Write-Host "PASS XML: $($_.FullName)" -ForegroundColor Green
@@ -230,7 +230,7 @@ Get-ChildItem -Path "gMPV*", "gSleepTimer*" -Recurse -Filter "layout.xml" | ForE
 }
 
 # 2. Validate all Lua scripts for syntax errors via LuaJIT compiler
-Get-ChildItem -Path "gMPV*", "gSleepTimer*" -Recurse -Filter "remote.lua" | ForEach-Object {
+Get-ChildItem -Path "gAIO*", "gMPV*", "gSleepTimer*" -Recurse -Filter "remote.lua" | ForEach-Object {
     $res = nvim -u NONE --headless -c "lua local ok, err = loadfile([[$($_.FullName)]]); if not ok then print('ERROR: ' .. err); vim.cmd('cquit 1') else print('OK') end" -c "q" 2>&1
     if ($LASTEXITCODE -eq 0) {
         Write-Host "PASS LUA: $($_.FullName)" -ForegroundColor Green
@@ -240,7 +240,7 @@ Get-ChildItem -Path "gMPV*", "gSleepTimer*" -Recurse -Filter "remote.lua" | ForE
 }
 
 # 3. Verify zero illegal properties in meta.prop
-Get-ChildItem -Path "gMPV*", "gSleepTimer*" -Recurse -Filter "meta.prop" | ForEach-Object {
+Get-ChildItem -Path "gAIO*", "gMPV*", "gSleepTimer*" -Recurse -Filter "meta.prop" | ForEach-Object {
     $content = Get-Content $_.FullName
     if ($content -match "meta\.version" -or $content -match "meta\.id") {
         Write-Host "FAIL META: $($_.FullName) contains illegal version or id property!" -ForegroundColor Red
