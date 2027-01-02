@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout lightcolor="#282828" darkcolor="#282828" onVolumeUp="vol_up" onVolumeDown="vol_down">
+    <tabs>
+        <tab text="Main">
+            <row>
+                <button icon="playpause" ontap="play_pause" />
+            </row>
+
+            <row>
+                <button icon="previous" ontap="prev_file" />
+                <button icon="next" ontap="next_file" />
+            </row>
+
+            <row>
+                <button text="-1 min" ontap="seek_back_60" />
+                <button text="-5 sec" ontap="seek_back_5" />
+                <button text="+5 sec" ontap="seek_forward_5" />
+                <button text="+1 min" ontap="seek_forward_60" />
+            </row>
+
+            <row>
+                <button text="Cycle Sub" ontap="cycle_sub" />
+                <button text="Compressor" ontap="toggle_compressor" />
+            </row>
+
+            <row>
+                <button text="1h" ontap="timer_1h" />
+                <button text="1h30m" ontap="timer_1h30m" />
+                <button text="2h" ontap="timer_2h" />
+            </row>
+
+            <row>
+                <button text="Cancel" color="red" ontap="abort" />
+            </row>
+        </tab>
+
+        <tab text="MPV">
+            <row>
+                <button icon="stop" ontap="stop" />
+                <button icon="fullscreen" ontap="fullscreen" />
+                <button icon="vmute" ontap="mute" />
+            </row>
+
+            <row>
+                <button text="Prev Chapter" ontap="prev_chapter" />
+                <button text="Next Chapter" ontap="next_chapter" />
+            </row>
+
+            <row>
+                <button text="Focus MPV" ontap="focus_mpv" />
+                <button text="Shader" ontap="toggle_shader" />
+            </row>
+
+            <row>
+                <button text="Cycle Audio" ontap="cycle_audio" />
+                <button text="Toggle Subs" ontap="toggle_sub_visibility" />
+            </row>
+
+            <row>
+                <button text="Sub Delay -0.1s" ontap="sub_delay_down" />
+                <button text="Sub Delay +0.1s" ontap="sub_delay_up" />
+            </row>
+        </tab>
+
+        <tab text="Timer">
+            <row>
+                <button text="15m" ontap="timer_15m" />
+                <button text="30m" ontap="timer_30m" />
+                <button text="45m" ontap="timer_45m" />
+            </row>
+
+            <row>
+                <button text="2h30m" ontap="timer_2h30m" />
+                <button text="3h" ontap="timer_3h" />
+                <button text="4h" ontap="timer_4h" />
+            </row>
+
+            <row>
+                <button text="Custom..." ontap="prompt_custom" />
+            </row>
+
+            <row>
+                <button text="Cancel" color="red" ontap="abort" />
+            </row>
+        </tab>
+    </tabs>
+</layout>

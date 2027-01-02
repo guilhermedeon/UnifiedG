@@ -68,6 +68,8 @@ meta.platform: windows
 meta.tags.category: media
 ```
 
+> **Note:** In UnifiedG, all remotes specify `meta.author: g`. The five canonical remotes are `gAIO` (`media`), `gMPV` (`media`), `gMPV v2` (`media`), `gSleepTimer` (`utility`), and `gSleepTimer v2` (`utility`). Legacy identifiers (`gbyn`, `SuperTimer`, `Pro`) are strictly prohibited across all remotes and documentation.
+
 #### ⚠️ Critical Traps & Anti-Patterns:
 - ❌ **NEVER use `meta.version: 1.0` or `2.0`:** The underlying .NET server parses `meta.version` strictly as an integer (`int.Parse`). Floating-point numbers throw a fatal `FormatException` that fails remote loading. Official upstream remotes omit `meta.version` entirely. Omit it or use integer `1`.
 - ❌ **NEVER use `meta.id`:** `meta.id` does not exist in the Unified Remote metadata schema. The folder name itself is the remote's identifier.

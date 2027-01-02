@@ -6,6 +6,12 @@ A collection of custom, production-ready remotes for [Unified Remote](https://ww
 
 ## 📱 Remotes Included
 
+### All-In-One Remote
+
+| Remote | Description | Highlights |
+| :--- | :--- | :--- |
+| **`gAIO`** | Unified MPV & Windows sleep timer remote | Streamlined **Main** tab with daily essentials (Play/Pause, Prev/Next, -1m/-5s/+5s/+1m seek, Cycle Sub, Compressor toggle, and 1h / 1h30m / 2h / Cancel shutdown timers), global hardware volume key mapping, plus dedicated **MPV** and **Timer** tabs for occasional extras. |
+
 ### Media Remotes (MPV & MPV.NET)
 
 | Remote | Description | Highlights |
@@ -26,7 +32,7 @@ A collection of custom, production-ready remotes for [Unified Remote](https://ww
 
 ### 1. Copy to Custom Remotes Directory
 
-Copy the desired remote folders (`gMPV`, `gMPV v2`, `gSleepTimer`, `gSleepTimer v2`) into your Unified Remote **Custom Remotes** folder:
+Copy the desired remote folders (`gAIO`, `gMPV`, `gMPV v2`, `gSleepTimer`, `gSleepTimer v2`) into your Unified Remote **Custom Remotes** folder:
 
 - **Windows:** `%APPDATA%\Unified Remote\Remotes\Custom\`
 - **macOS:** `~/Library/Application Support/Unified Remote/Remotes/Custom/`
@@ -35,7 +41,7 @@ Copy the desired remote folders (`gMPV`, `gMPV v2`, `gSleepTimer`, `gSleepTimer 
 #### PowerShell Example (Windows):
 ```powershell
 # Copy all remotes into your Unified Remote Custom folder:
-Copy-Item -Recurse -Path "gMPV", "gMPV v2", "gSleepTimer", "gSleepTimer v2" -Destination "$env:APPDATA\Unified Remote\Remotes\Custom\"
+Copy-Item -Recurse -Path "gAIO", "gMPV", "gMPV v2", "gSleepTimer", "gSleepTimer v2" -Destination "$env:APPDATA\Unified Remote\Remotes\Custom\"
 ```
 
 ### 2. Reload Server Remotes
@@ -48,6 +54,19 @@ Copy-Item -Recurse -Path "gMPV", "gMPV v2", "gSleepTimer", "gSleepTimer v2" -Des
 ---
 
 ## 🛠️ Remote Details & Features
+
+### 🎛️ gAIO
+
+Unified all-in-one remote combining daily-driver MPV controls and core Windows sleep timer presets on the primary tab, with hardware volume rocker mapping (`onVolumeUp` / `onVolumeDown`) active across all tabs:
+- **Tab 1: Main**
+  - Play/Pause toggle and Prev / Next playlist navigation.
+  - Quick seek row: `-1 min`, `-5 sec`, `+5 sec`, `+1 min`.
+  - One-tap `Cycle Sub` and `Compressor` (`F5` audio filter toggle) buttons.
+  - Core Windows shutdown presets: `1h`, `1h30m`, `2h`, and a prominent red `Cancel` button (collision-free via `shutdown -a`).
+- **Tab 2: MPV**
+  - Stop, Fullscreen, Mute, chapter navigation (`Prev Chapter` / `Next Chapter`), Focus MPV window, custom shader toggle, Cycle Audio Track, Toggle Subtitles, and fine subtitle delay (`-0.1s` / `+0.1s`).
+- **Tab 3: Timer**
+  - Extra Windows shutdown presets (`15m`, `30m`, `45m`, `2h30m`, `3h`, `4h`), custom duration dialog (`1-1440 min`), and `Cancel` — all collision-free via `shutdown -a`.
 
 ### 🎵 gMPV
 
