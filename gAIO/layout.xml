@@ -20,6 +20,7 @@
 
             <row>
                 <button text="Cycle Sub" ontap="cycle_sub" />
+                <button text="Compressor" ontap="toggle_compressor" />
             </row>
 
             <row>

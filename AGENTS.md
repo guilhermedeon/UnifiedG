@@ -14,7 +14,7 @@
 - **Canonical Remote Inventory & Standards:**
   - All remotes are authored by `g` (`meta.author: g`).
   - Legacy identifiers (`gbyn`, `SuperTimer`, `Pro`) are strictly prohibited across all remotes and documentation.
-  - `gAIO`: Unified all-in-one MPV + Windows sleep timer remote with a streamlined Main tab (essential playback, +/-5s & +/-1m seek, cycle sub, and 1h/1h30m/2h/Cancel timers) plus dedicated MPV and Timer tabs (`meta.tags.category: media`).
+  - `gAIO`: Unified all-in-one MPV + Windows sleep timer remote with a streamlined Main tab (essential playback, +/-5s & +/-1m seek, cycle sub, audio compressor toggle, and 1h/1h30m/2h/Cancel timers) plus dedicated MPV and Timer tabs (`meta.tags.category: media`).
   - `gMPV`: Classic single-tab MPV / MPV.NET media remote (`meta.tags.category: media`).
   - `gMPV v2`: Advanced 4-tab MPV.NET media remote with audio/sub sync, speed scaling, and OSD tools (`meta.tags.category: media`).
   - `gSleepTimer`: Classic grid-based Windows shutdown timer (`meta.tags.category: utility`).

@@ -93,6 +93,13 @@ actions.cycle_sub = function ()
     pcall(function () device.toast("Cycled subtitle track"); end);
 end;
 
+--@help Toggle audio compressor filter (F5)
+actions.toggle_compressor = function ()
+    feedback();
+    keyboard.stroke("f5");
+    pcall(function () device.toast("Toggled audio compressor"); end);
+end;
+
 --@help Schedule shutdown in 1 hour
 actions.timer_1h = function ()
     schedule_shutdown(3600);
